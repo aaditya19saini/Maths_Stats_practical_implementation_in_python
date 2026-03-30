@@ -83,6 +83,24 @@ We implement a `Brownian` class that generates random walks, Gaussian-increment 
 
 ---
 
+### 5. Central Limit Theorem (CLT)
+
+> *No matter what the original distribution looks like, the distribution of sample means becomes normal as sample size grows.*
+
+**Notebook:** [`central_limit_theorem.ipynb`](central_limit_theorem.ipynb) | **Explainer:** [`central_limit_theorem.md`](central_limit_theorem.md)
+
+We start with a heavily skewed **Exponential(λ=1.5)** distribution and draw thousands of samples at increasing sizes ($n \in \{2, 5, 30, 100\}$). The plots show the distribution of sample means converging to the normal curve predicted by the CLT — overlaid with the theoretical $\mathcal{N}(\mu, \sigma^2/n)$. We also verify that the observed standard error tracks $\sigma / \sqrt{n}$ and demonstrate the CLT's universality across Uniform, Exponential, Binomial, and Beta distributions.
+
+![CLT Sample Means](images/clt_sample_means.png)
+
+**Key observations:**
+- Even with a heavily skewed population, sample means become approximately normal by $n = 30$.
+- The standard error decreases as $\sigma / \sqrt{n}$ — to halve the error, you need 4× more samples.
+- The CLT works for **any** distribution with finite mean and variance — uniform, exponential, binomial, beta, etc.
+- The CLT complements the LLN: LLN says *where* the sample mean converges; CLT says *how* — via a normal distribution.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Python 3**
@@ -108,7 +126,7 @@ jupyter notebook
 
 This is a living project. More topics will be added over time, including but not limited to:
 
-- [ ] Central Limit Theorem
+- [x] Central Limit Theorem
 - [x] Bayes' Theorem
 - [x] Monte Carlo Integration
 - [ ] Probability Distributions
